@@ -1,0 +1,74 @@
+{
+	"name": "dap-disasm-demo",
+	"displayName": "Mock Disassembly Adapter",
+	"description": "Mock debug adapter that reproduces the VS Code Disassembly View source resolution scenarios.",
+	"version": "0.0.1",
+	"publisher": "local",
+	"private": true,
+	"engines": {
+		"vscode": "^1.66.0"
+	},
+	"categories": [
+		"Debuggers"
+	],
+	"main": "./extension.js",
+	"activationEvents": [
+		"onDebugResolve:mock-disasm"
+	],
+	"contributes": {
+		"debuggers": [
+			{
+				"type": "mock-disasm",
+				"label": "Mock Disassembly Adapter",
+				"languages": [
+					"c"
+				],
+				"configurationAttributes": {
+					"launch": {
+						"required": [
+							"program"
+						],
+						"properties": {
+							"program": {
+								"type": "string",
+								"description": "Real path of the source file. The adapter reads its content from here to answer `source` requests, regardless of the path it reports.",
+								"default": "${workspaceFolder}/demo.c"
+							},
+							"scenario": {
+								"type": "string",
+								"description": "In which mode to launch the debug adapter.",
+								"enum": [
+									"A-ref0-path-ok",
+									"B-ref0-path-missing",
+									"C-ref1-path-ok",
+									"D-ref1-path-missing"
+								],
+								"enumDescriptions": [
+									"sourceReference 0, real path. Baseline, works everywhere.",
+									"sourceReference 0, unresolvable path. Triggers the render-order bug.",
+									"sourceReference > 0, real path. Triggers path bug (Disassembly view incorrectly uses local editable source).",
+									"sourceReference > 0, unresolvable path. Render-order bug + path bug."
+								],
+								"default": "D-ref1-path-missing"
+							},
+							"missingPath": {
+								"type": "string",
+								"description": "The unresolvable path reported by the `*-path-missing` scenarios.",
+								"default": "/nonexistent/build-server/demo.c"
+							}
+						}
+					}
+				},
+				"initialConfigurations": [
+					{
+						"type": "mock-disasm",
+						"request": "launch",
+						"name": "Disassembly: D (ref > 0, path missing)",
+						"program": "${workspaceFolder}/demo.c",
+						"scenario": "D-ref1-path-missing"
+					}
+				]
+			}
+		]
+	}
+}

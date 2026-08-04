@@ -1,0 +1,33 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"type": "mock-disasm",
+			"request": "launch",
+			"name": "A: ref 0, path resolves (baseline)",
+			"program": "${workspaceFolder}/demo.c",
+			"scenario": "A-ref0-path-ok"
+		},
+		{
+			"type": "mock-disasm",
+			"request": "launch",
+			"name": "B: ref 0, path missing (render-order bug)",
+			"program": "${workspaceFolder}/demo.c",
+			"scenario": "B-ref0-path-missing"
+		},
+		{
+			"type": "mock-disasm",
+			"request": "launch",
+			"name": "C: ref > 0, path resolves (path bug)",
+			"program": "${workspaceFolder}/demo.c",
+			"scenario": "C-ref1-path-ok"
+		},
+		{
+			"type": "mock-disasm",
+			"request": "launch",
+			"name": "D: ref > 0, path missing (render-order bug + path bug)",
+			"program": "${workspaceFolder}/demo.c",
+			"scenario": "D-ref1-path-missing"
+		}
+	]
+}
